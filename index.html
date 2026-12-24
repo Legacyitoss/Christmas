@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Merry Christmas, Lilit!</title>
-
     <style>
         body, html {
             margin: 0;
@@ -28,23 +27,19 @@
             max-width: 92%;
             touch-action: manipulation;
             background: linear-gradient(135deg, #dc143c, #8a2be2);
-            color: #ffffff;
+            color: #fff;
             border: none;
             border-radius: 100px;
             letter-spacing: 4px;
             text-transform: uppercase;
-            box-shadow:
-                0 0 30px rgba(220, 20, 60, 0.5),
-                0 0 45px rgba(138, 43, 226, 0.4);
+            box-shadow: 0 0 30px rgba(220, 20, 60, 0.5), 0 0 45px rgba(138, 43, 226, 0.4);
             transition: all 0.5s ease;
             z-index: 100;
         }
 
         #start-button:hover {
             transform: scale(1.1);
-            box-shadow:
-                0 0 50px rgba(220, 20, 60, 0.8),
-                0 0 70px rgba(138, 43, 226, 0.8);
+            box-shadow: 0 0 50px rgba(220, 20, 60, 0.8), 0 0 70px rgba(138, 43, 226, 0.8);
         }
 
         #surprise-content {
@@ -60,29 +55,18 @@
         }
 
         @keyframes celebrate {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         h1 {
             font-size: 4em;
-            background: linear-gradient(
-                115deg,
-                #ff526c,
-                #ffd9e8,
-                #bc76ff
-            );
+            background: linear-gradient(115deg, #ff526c, #ffd9e8 48%, #bc76ff);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-top: 0;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             font-family: 'Times New Roman', serif;
             flex-shrink: 0;
         }
@@ -93,9 +77,9 @@
             overflow-y: auto;
             padding: 40px;
             background: rgba(255, 255, 255, 0.03);
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.12);
             border-radius: 40px;
             border: 1px solid rgba(186, 80, 255, 0.4);
-            box-shadow: 0 0 30px rgba(138, 43, 226, 0.12);
             scrollbar-width: none;
             box-sizing: border-box;
             width: 100%;
@@ -105,9 +89,7 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        .message-body::-webkit-scrollbar {
-            display: none;
-        }
+        .message-body::-webkit-scrollbar { display: none; }
 
         .name-highlight {
             color: #ff6680;
@@ -138,14 +120,13 @@
             position: absolute;
             top: -50px;
             z-index: 1;
+            opacity: 0.65;
             pointer-events: none;
             animation: fall linear forwards;
         }
 
         @keyframes fall {
-            to {
-                transform: translateY(110vh) rotate(720deg);
-            }
+            to { transform: translateY(110vh) rotate(720deg); }
         }
 
         @media (max-width: 768px) {
@@ -186,67 +167,109 @@
         }
 
         @media (max-height: 480px) {
-            #surprise-content {
-                height: 94vh;
-                height: 94dvh;
-            }
-
-            h1 {
-                font-size: 1.8rem;
-                margin-bottom: 8px;
-            }
-
-            .message-body {
-                padding: 14px;
-                font-size: 1.05rem;
-            }
+            #surprise-content { height: 94vh; height: 94dvh; }
+            h1 { font-size: 1.8rem; margin-bottom: 8px; }
+            .message-body { padding: 14px; font-size: 1.05rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            #surprise-content, .falling-item {
-                animation: none;
-            }
+            #surprise-content, .falling-item { animation: none; }
+            #start-button { transition: none; }
+        }
 
-            #start-button {
-                transition: none;
-            }
+        .music {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            max-width: 100%;
+            padding: 5px 21px 5px 5px;
+            margin: 0 0 20px;
+            background: linear-gradient(115deg, #2a0a15, #1e0c32);
+            color: #fff2fc;
+            border: 1px solid rgba(204, 123, 255, .48);
+            border-radius: 32px;
+            font: 16px/1.35 Georgia, serif;
+            text-align: left;
+            touch-action: manipulation;
+            cursor: pointer;
+        }
+
+        .music:focus-visible, #start-button:focus-visible {
+            outline: 2px solid #f4ddff;
+            outline-offset: 4px;
+        }
+
+        .music-icon {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dc143c, #8a2be2);
+            box-shadow: 0 0 14px #aa2d774d;
+        }
+
+        .music-icon svg { width: 20px; height: 20px; fill: white; }
+        .music .pause, .music.playing .play { display: none; }
+        .music.playing .pause { display: block; }
+        .music small { display: block; font: 13px/1.4 Arial, sans-serif; color: #e1b6fc; }
+        .poem-section:empty { display: none; }
+        @media (max-height: 480px), (max-width: 768px) {
+            .music { margin-bottom: 12px; font-size: 15px; }
         }
     </style>
+    <noscript>
+        <style>
+            #start-button, .music { display: none; }
+            #surprise-content { display: flex; }
+        </style>
+    </noscript>
 </head>
-
 <body>
 
-    <button id="start-button" type="button">
-        Click to Celebrate
-    </button>
+    <button id="start-button" type="button">Click to Celebrate</button>
 
     <div id="surprise-content">
-
         <h1>Merry Christmas!</h1>
 
-        <div class="message-body" tabindex="0">
+        <button class="music" id="music-button" type="button"
+                aria-controls="song" aria-label="Play Calico Christmas by Lana Del Rey">
+            <span class="music-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path class="play" d="M6 3L21 12 6 21Z"/>
+                    <path class="pause" d="M5 3h5v18H5zM14 3h5v18h-5z"/>
+                </svg>
+            </span>
+            <span>Calico Christmas
+                <small id="track-info" aria-live="polite">Lana Del Rey</small>
+            </span>
+        </button>
 
+        <div class="message-body" tabindex="0" role="region" aria-label="Christmas message for Lilit">
             <span class="name-highlight">Lilit</span>,
-             Merry christmas I hope you've had a great year even if
-            you don't celebrate it in Armenia I hope this is enough of 
-            a present for u to do so and for you to love it 
+            Merry christmas I hope you've had a great year even if
+            you don't celebrate it in Armenia I hope this is enough of
+            a present for u to do so and for you to love it
             <br> <br>
             I hope you enjoy it, and first off I wanted to say you’re so kind,
             literally you’re the kindest and sweetest person in the whole world.
             You make so many people’s hearts melt and make them smile so god damn much.
             You genuinely don’t know how much people smile when they see a message from you
-            and just how much happiness you bring into their lives. You’re such an amazing 
-            person and you make so many people love their lives just a little bit more simply 
+            and just how much happiness you bring into their lives. You’re such an amazing
+            person and you make so many people love their lives just a little bit more simply
             because you’re in them. And then there’s your voice that lights up so many people’s worlds.
             You could literally sing to someone and they’d remember it for decades and decades, they’d
-            listen to it every single day and fall asleep to it every single night and still never get 
+            listen to it every single day and fall asleep to it every single night and still never get
             tired of hearing it. Your voice is literally so heavenly it’s as though it came from the heavens
-            themselves, you’re genuinely blessing the ears of anyone fortunate enough to hear it. Like how ca
-            n someone’s voice be so gorgeous 😔😔 it’s genuinely a piece of artwork. If you ever made a song,
+            themselves, you’re genuinely blessing the ears of anyone fortunate enough to hear it. Like how can
+            someone’s voice be so gorgeous 😔😔 it’s genuinely a piece of artwork. If you ever made a song,
             people would listen to it on repeat for the rest of their lives because how the hell is it so god darn amazing.
-            People would genuinely start believing your voice could cure all their illnesses because of how majestic it is. 
-            And then your little accent is so cuteee like awwwhh it’s enough to make anyone smile and then your laugh oh my god 
-            it’s sooooooo amazing, it brings so much happiness to everyone around you. Even just hearing a second of your voice 
+            People would genuinely start believing your voice could cure all their illnesses because of how majestic it is.
+            And then your little accent is so cuteee like awwwhh it’s enough to make anyone smile and then your laugh oh my god
+            it’s sooooooo amazing, it brings so much happiness to everyone around you. Even just hearing a second of your voice
             could turn someone’s entire day around. You genuinely have such a beautiful way of making people happy without even realising it,
             and you’re probably going to call this glazing or whatever but it’s not, it’s just the truth.
 
@@ -256,33 +279,58 @@
             wrong because you’re actually sooooo fantastic. And then we started talking on a different app and ever since then I’ve gotten to know
             just how genuinely kind and sweet of a person you are. You’re so easy to talk to and I really appreciate how nice you’ve always been to
             me, even from the very beginning when we barely knew each other. I think it’s really lovely how considerate you are of other people and
-            how you always manage to make people feel comfortable around you. I’m genuinely really glad I got to meet you and I hope you know how much 
+            how you always manage to make people feel comfortable around you. I’m genuinely really glad I got to meet you and I hope you know how much
             I appreciate you as a person. You deserve so many good things in life and I really hope you never lose that kindness of yours because it’s
             something that makes you such a wonderful person.
             <span class="signature">With love, 🤍</span>
 
-            <div class="poem-section">
-
-            </div>
-
+            <div class="poem-section"></div>
         </div>
     </div>
+
+    <audio id="song" loop preload="metadata" src="Lana%20Del%20Rey%20Calico%20Christmas%20Lyric%20Video.mp3"></audio>
 
     <script>
         const btn = document.getElementById('start-button');
         const content = document.getElementById('surprise-content');
+        const song = document.getElementById('song');
+        const musicButton = document.getElementById('music-button');
+        const trackInfo = document.getElementById('track-info');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-        const reducedMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        );
+        song.volume = 0.6;
+
+        function setMusicState(playing, label = 'Lana Del Rey') {
+            musicButton.classList.toggle('playing', playing);
+            const action = playing ? 'Pause' : 'Play';
+            musicButton.setAttribute('aria-label', action + ' Calico Christmas by Lana Del Rey');
+            trackInfo.textContent = label;
+        }
+
+        async function playMusic() {
+            try {
+                if (song.error) song.load();
+                await song.play();
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+                setMusicState(false, song.error ? 'Audio unavailable · Tap to retry' : 'Tap to play');
+            }
+        }
+
+        song.addEventListener('play', () => setMusicState(true));
+        song.addEventListener('pause', () => setMusicState(false));
+        song.addEventListener('error', () => setMusicState(false, 'Audio unavailable · Tap to retry'));
+
+        musicButton.addEventListener('click', () => {
+            if (song.paused || song.error) playMusic();
+            else song.pause();
+        });
 
         btn.addEventListener('click', () => {
+            playMusic();
             btn.style.display = 'none';
             content.style.display = 'flex';
-
-            document.querySelector('.message-body').focus({
-                preventScroll: true
-            });
+            document.querySelector('.message-body').focus({ preventScroll: true });
 
             if (!reducedMotion.matches) {
                 setInterval(createFallingItem, 150);
@@ -291,39 +339,18 @@
 
         function createFallingItem() {
             if (document.hidden || reducedMotion.matches) return;
-
-            const items = [
-                '❤️', '💜', '❄️', '🎄',
-                '🎁', '⭐', '❤️', '💜',
-                '❄️', '❄️', '✨'
-            ];
-
+            const items = ['❤️', '💜', '❄️', '🎄', '🎁', '⭐', '❤️', '💜', '❄️', '❄️', '✨'];
             const item = document.createElement('div');
-
             item.classList.add('falling-item');
             item.setAttribute('aria-hidden', 'true');
-
-            item.innerText = items[
-                Math.floor(Math.random() * items.length)
-            ];
-
+            item.innerText = items[Math.floor(Math.random() * items.length)];
             item.style.left = Math.random() * 100 + 'vw';
-
-            item.style.fontSize =
-                (Math.random() * 20 + 15) + 'px';
-
-            item.style.animationDuration =
-                (Math.random() * 2 + 3) + 's';
-
+            item.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            item.style.animationDuration = (Math.random() * 2 + 3) + 's';
             item.style.opacity = Math.random() * 0.6 + 0.2;
-
             document.body.appendChild(item);
-
-            setTimeout(() => {
-                item.remove();
-            }, 5100);
+            setTimeout(() => item.remove(), 5100);
         }
     </script>
-
 </body>
 </html>
